@@ -19,7 +19,7 @@ Datei beginnt mit `_` → GitHub Pages veröffentlicht sie nicht.
 ## C) Nur gelbe Felder ausfüllen (`[AUSFÜLLEN: …]`)
 | Datei | Felder |
 |---|---|
-| barrierefreiheit.html | URL, Datum, WAVE-Ergebnis, Screenreader |
+| barrierefreiheit.html | ✅ erledigt |
 | medien.html | ✅ erledigt |
 | ueber-uns.html | (erledigt) |
 | impressum / kontakt / datenschutz / lizenz | Adresse, Telefon, FN, UID, Geschäftsführung, Gesellschafter, Gericht, Behörde, Dienstleister |
