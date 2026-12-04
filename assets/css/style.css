@@ -157,3 +157,10 @@ mark.todo { background: #FFE08A; color: #2B2000; padding: 0 .25em; border-radius
 .gallery-item { padding: 0; overflow: hidden; }
 .gallery-item img { display: block; width: 100%; height: auto; margin: 0; }
 .gallery-item figcaption { padding: 1rem 1.2rem 1.2rem; font-size: 1rem; }
+/* Lange Links/E-Mails umbrechen (Reflow bei 320 px, WCAG 1.4.10) */
+main a, address a { overflow-wrap: anywhere; }
+/* Fokusrahmen auch um native Video-/Audio-Bedienelemente */
+video:focus-within, audio:focus-within { outline: 3px solid var(--focus); outline-offset: 3px; }
+/* Lange deutsche Wörter in Überschriften umbrechen (320 px) */
+h1, h2, h3, p, li, td, th, caption { overflow-wrap: break-word; }
+@media (max-width: 480px) { h1 { font-size: 1.7rem; } h2 { font-size: 1.35rem; } h1, h2, h3, p, li, td, th, caption { hyphens: auto; } }
