@@ -39,14 +39,14 @@ Nur § 24 und § 25 Mediengesetz (laut Angabe). Keine weiteren Paragrafen.
 ### barrierefreiheit.html
 | Abschnitt | Herkunft |
 |---|---|
-| Gliederung, BaFG, Kleinstunternehmen-Ausnahme, § 14 BaFG, Sozialministeriumservice, BGStG, Testmethoden | F |
+| Gliederung, BaFG, Kleinstunternehmen-Ausnahme, § 14 BaFG, § 16 BaFG, Sozialministeriumservice, BGStG, Testmethoden | F |
 | WCAG 2.2 statt 2.1 | laut Angabe |
 
 ### ueber-uns.html (Marken) und medien.html
 | Abschnitt | Herkunft |
 |---|---|
 | Markenformen, Nizza, § 4 MSchG, Schutzdauer, Benutzungszwang, ®, EUIPO | F |
-| Schöpferprinzip, Werknutzungsrecht, § 40b, Schutzdauer, § 78, § 42h robots.txt, AKM/AUME | F |
+| Schöpferprinzip, Werknutzungsrecht, § 2, §§ 40 ff, Schutzdauer, § 78, § 42h robots.txt, AKM/AUME | F |
 | Commons-Fotos (CC BY-SA) mit vollständigem Hinweis, SIL OFL, ISC-Lizenz, ©-Hinweise neben jedem Medium | Bewertungskriterium „Quellen“ + „Verwertungsrechte“ |
 
 ## Regel
