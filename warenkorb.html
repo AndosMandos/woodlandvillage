@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warenkorb &amp; Kasse | WoodlAndVillage</title>
+<meta name="description" content="Warenkorb und Bestellabschluss (Demo) im WoodlAndVillage-Shop.">
+<link rel="icon" href="assets/img/woodlandvillage-bildmarke.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="30" fill="#1E1433" stroke="#B69CFF" stroke-width="3"/><circle cx="44" cy="17" r="6" fill="#E9D5FF"/><circle cx="47" cy="15" r="5.2" fill="#1E1433"/><path d="M17 46 L23 31 L29 46 Z" fill="#7C5CC4"/><path d="M35 46 L41 31 L47 46 Z" fill="#7C5CC4"/><path d="M22 48 L32 20 L42 48 Z" fill="#B69CFF"/><rect x="29.2" y="38" width="5.6" height="6.5" rx="1" fill="#F5B971"/><path d="M14 48 H50" stroke="#B69CFF" stroke-width="2.5" stroke-linecap="round"/></svg><span class="wordmark">Woodl<span class="a">A</span>ndVillage<span class="visually-hidden">, zur Startseite</span></span></a>
+    <nav class="main-nav" aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="index.html">Spiel</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="ueber-uns.html">Über uns</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+        <li><a href="warenkorb.html" aria-current="page">Warenkorb <span class="count" data-cart-count>0</span><span class="visually-hidden"> Artikel</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<section id="cookie-banner" class="cookie-banner" aria-labelledby="cookie-title" hidden>
+  <div class="container">
+    <h2 id="cookie-title" tabindex="-1">Ihre Privatsphäre-Einstellungen</h2>
+    <p>Wir speichern technisch notwendige Daten in Ihrem Browser (Warenkorb, diese Auswahl). Statistik nutzen wir nur, wenn Sie zustimmen. Mehr in der <a href="datenschutz.html#cookies">Datenschutzerklärung</a>.</p>
+    <p><label class="check"><input type="checkbox" checked disabled> Notwendig (immer aktiv)</label>
+    <label class="check" for="consent-stats"><input type="checkbox" id="consent-stats"> Statistik (Mock-Analyse, anonymisiert)</label></p>
+    <div class="btn-row">
+      <button type="button" class="btn" data-consent="all">Alle akzeptieren</button>
+      <button type="button" class="btn" data-consent="necessary">Nur notwendige</button>
+      <button type="button" class="btn btn-ghost" data-consent="save">Auswahl speichern</button>
+    </div>
+  </div>
+</section>
+<div id="live-status" class="visually-hidden" role="status" aria-live="polite"></div>
+<main id="inhalt" tabindex="-1">
+
+  <div class="container">
+
+
+<h1>Warenkorb &amp; Kasse</h1>
+<div class="two-col">
+<section id="cart-section" aria-labelledby="cart-heading">
+  <h2 id="cart-heading" tabindex="-1">Ihr Warenkorb</h2>
+  <p id="cart-empty">Ihr Warenkorb ist leer. <a href="shop.html">Zum Shop</a></p>
+  <ul id="cart-items" class="cart-list"></ul>
+  <p id="shipping-line" hidden>Versand (Österreich/Deutschland): 4,90 €</p>
+  <p class="cart-total">Summe: <span id="cart-total">0,00 €</span> <span class="hint">inkl. 20 % USt.</span></p>
+</section>
+
+<section id="checkout" aria-labelledby="checkout-heading" hidden>
+  <h2 id="checkout-heading">Bestellung abschließen</h2>
+  <form id="checkout-form" data-mock="order-done" novalidate>
+    <div class="error-summary" role="alert" tabindex="-1" hidden><h2></h2><ul></ul></div>
+    <p class="hint">Pflichtfelder sind mit „(Pflichtfeld)“ gekennzeichnet.</p>
+    <div class="form-row">
+      <label for="co-name">Vor- und Nachname (Pflichtfeld)</label>
+      <input type="text" id="co-name" name="name" autocomplete="name" data-required="Bitte geben Sie Ihren Namen ein.">
+    </div>
+    <div class="form-row">
+      <label for="co-email">E-Mail-Adresse (Pflichtfeld)</label>
+      <span class="hint" id="co-email-hint">Hierhin schicken wir Rechnung und Download-Schlüssel.</span>
+      <input type="email" id="co-email" name="email" autocomplete="email" aria-describedby="co-email-hint" data-required="Bitte geben Sie Ihre E-Mail-Adresse ein.">
+    </div>
+    <fieldset id="address-fields" hidden>
+      <legend>Lieferadresse (für die Box-Edition)</legend>
+      <div class="form-row">
+        <label for="co-street">Straße und Hausnummer (Pflichtfeld)</label>
+        <input type="text" id="co-street" name="street" autocomplete="street-address" data-required="Bitte geben Sie Straße und Hausnummer ein.">
+      </div>
+      <div class="form-row">
+        <label for="co-zip">Postleitzahl (Pflichtfeld)</label>
+        <input type="text" id="co-zip" name="zip" autocomplete="postal-code" inputmode="numeric" data-required="Bitte geben Sie die Postleitzahl ein.">
+      </div>
+      <div class="form-row">
+        <label for="co-city">Ort (Pflichtfeld)</label>
+        <input type="text" id="co-city" name="city" autocomplete="address-level2" data-required="Bitte geben Sie den Ort ein.">
+      </div>
+      <div class="form-row">
+        <label for="co-country">Land</label>
+        <select id="co-country" name="country" autocomplete="country-name"><option>Österreich</option><option>Deutschland</option></select>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Zahlungsart (Pflichtfeld)</legend>
+      <label class="check"><input type="radio" id="pay-card" name="pay" value="karte" data-required="Bitte wählen Sie eine Zahlungsart."> Kreditkarte</label>
+      <label class="check"><input type="radio" name="pay" value="eps"> EPS-Überweisung</label>
+      <label class="check"><input type="radio" name="pay" value="paypal"> PayPal</label>
+    </fieldset>
+    <fieldset>
+      <legend>Zustimmungen</legend>
+      <div class="form-row">
+        <label class="check" for="co-terms"><input type="checkbox" id="co-terms" data-required="Bitte akzeptieren Sie die Lizenzbedingungen."> Ich akzeptiere die&nbsp;<a href="lizenz.html">Lizenz- und Nutzungsbedingungen</a>. (Pflichtfeld)</label>
+      </div>
+      <div class="form-row">
+        <label class="check" for="co-news"><input type="checkbox" id="co-news"> Ja, ich möchte den Newsletter per E-Mail erhalten (freiwillig, jederzeit abbestellbar).</label>
+      </div>
+      <p class="hint">Infos zur Verarbeitung Ihrer Daten: <a href="datenschutz.html#bestellung">Datenschutzerklärung</a>.</p>
+    </fieldset>
+    <button type="submit" class="btn">Zahlungspflichtig bestellen</button>
+  </form>
+</section>
+<section id="order-done" class="success-box" hidden aria-labelledby="done-heading">
+  <h2 id="done-heading" tabindex="-1">Danke für Ihre Bestellung (Demo)</h2>
+  <p>Bestellnummer: <strong data-order-no></strong>, Betrag: <strong data-order-total></strong>.</p>
+  <p>Das war eine Simulation. Es wurde nichts gekauft und nichts bezahlt.</p>
+  <a class="btn" href="index.html">Zur Startseite</a>
+</section>
+</div>
+
+
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h2>WoodlAndVillage</h2>
+        <p>Survival-Städtebau im dunklen Wald. Entwickelt in Kritzendorf, Niederösterreich.</p>
+      </div>
+      <nav aria-label="Rechtliches">
+        <h2>Rechtliches</h2>
+        <ul>
+          <li><a href="impressum.html">Impressum</a></li>
+          <li><a href="datenschutz.html">Datenschutzerklärung</a></li>
+          <li><a href="lizenz.html">Lizenz &amp; Nutzungsbedingungen</a></li>
+          <li><a href="barrierefreiheit.html">Barrierefreiheitserklärung</a></li>
+          <li><a href="medien.html">Medien &amp; Urheberrecht</a></li>
+          <li><button type="button" class="linklike" data-open-consent>Cookie-Einstellungen</button></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Hilfe &amp; Kontakt</h2>
+        <ul>
+          <li><a href="kontakt.html">Kontaktformular</a></li>
+          <li><a href="mailto:support@woodlandvillage.example">support@woodlandvillage.example</a></li>
+          <li><a href="ueber-uns.html#marken">Unsere Marken</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-legal">Medien-Nachweise: Logo, Hero-Bild, Trailer, Klangmarke und Texte © 2026 Kritzendorf Interactive GmbH · Fotos der Galerie von Martin Bernardi, Rdsmith4 und Jygle via Wikimedia Commons (CC BY-SA) · Schriften „Cinzel“ (The Cinzel Project Authors) und „Atkinson Hyperlegible“ (Braille Institute) unter SIL Open Font License 1.1 · Icons „Lucide“ (Lucide Contributors) unter ISC-Lizenz · <a href="medien.html">alle Nachweise und Lizenzen</a></p>
+    <p class="footer-legal">© 2026 Kritzendorf Interactive GmbH. WoodlAndVillage ist eine (fiktive) Marke der Kritzendorf Interactive GmbH.<br>
+    <strong>Demo-Webshop</strong> im Rahmen einer Lehrveranstaltung an der TU Wien. Es gibt keine echten Bestellungen und keine Zahlungen.</p>
+  </div>
+</footer>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
